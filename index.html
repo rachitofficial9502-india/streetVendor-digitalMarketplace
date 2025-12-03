@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Local Street Vendor Digital Marketplace</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050509;
+      --bg-elevated: #0b0b11;
+      --card: #12121a;
+      --border-subtle: #262637;
+      --accent: #facc15;
+      --accent-soft: rgba(250, 204, 21, 0.12);
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 24px 80px rgba(0, 0, 0, 0.45);
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      gap: 1.25rem;
+    }
+
+    .logo {
+      font-size: 1rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      padding: 0.18rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.2);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 2.6rem 2.4rem;
+      border-radius: 24px;
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      background:
+        radial-gradient(circle at top left, rgba(250, 204, 21, 0.08), transparent 55%),
+        linear-gradient(to bottom right, rgba(15, 23, 42, 0.9), #020617);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 3.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(250, 204, 21, 0.08) 0, transparent 55%),
+        radial-gradient(circle at 90% 0%, rgba(96, 165, 250, 0.1) 0, transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 620px;
+    }
+
+    .hero-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4vw, 2.7rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-subtitle {
+      max-width: 520px;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .section-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Vendor cards */
+    .vendor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.6rem;
+      margin-bottom: 3rem;
+    }
+
+    .vendor-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top left, rgba(250, 204, 21, 0.05), transparent 55%),
+                  var(--card);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      cursor: pointer;
+      transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease,
+        background 0.18s ease;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .vendor-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(250, 204, 21, 0.08), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .vendor-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
+      border-color: rgba(250, 204, 21, 0.4);
+    }
+
+    .vendor-card:hover::after {
+      opacity: 1;
+    }
+
+    .vendor-image {
+      height: 140px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .vendor-image-inner {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.7), #020617);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .vendor-image-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .vendor-body {
+      padding: 1.25rem 1.25rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .vendor-name {
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .vendor-line {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .btn-row {
+      margin-top: 0.8rem;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.3rem;
+      border-radius: 999px;
+      border: 1px solid rgba(156, 163, 175, 0.7);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition:
+        background 0.18s ease,
+        color 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      color: #111827;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Profile wrapper */
+    .profile-wrapper {
+      border-radius: 24px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background:
+        radial-gradient(circle at top right, rgba(37, 99, 235, 0.15), transparent 60%),
+        linear-gradient(to bottom right, #020617, #020617);
+      box-shadow: var(--shadow-soft);
+      padding: 2.4rem 2rem 2.6rem;
+    }
+
+    .profile-header {
+      margin-bottom: 2rem;
+    }
+
+    .profile-title {
+      font-size: clamp(1.7rem, 3vw, 2.1rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-tagline {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    section.profile-section {
+      margin-bottom: 2.25rem;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    /* Introduction */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: 1.9rem;
+      align-items: flex-start;
+    }
+
+    .photo-placeholder {
+      border-radius: 18px;
+      border: 1px dashed rgba(75, 85, 99, 0.9);
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 1), #020617);
+      text-align: center;
+      padding: 0 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .intro-text {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      max-width: 520px;
+    }
+
+    .intro-text p + p {
+      margin-top: 0.6rem;
+      color: var(--text-muted);
+    }
+
+    /* Menu */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .menu-item {
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.8), #020617);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1.1rem 1.1rem 1.15rem;
+    }
+
+    .menu-image {
+      border-radius: 12px;
+      border: 1px dashed rgba(75, 85, 99, 0.9);
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: radial-gradient(circle at center, #020617, #020617);
+      overflow: hidden;
+      text-align: center;
+      padding: 0 0.5rem;
+    }
+
+    .menu-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .menu-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .menu-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      border: 1px dashed rgba(75, 85, 99, 0.8);
+      height: 120px;
+      background: radial-gradient(circle at center, #020617, #020617);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 0 0.6rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-item span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .order-card {
+      border-radius: 18px;
+      border: 1px solid rgba(75, 85, 99, 1);
+      padding: 1.6rem 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: radial-gradient(circle at left, var(--accent-soft), transparent 60%);
+    }
+
+    .order-text {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      max-width: 420px;
+    }
+
+    .order-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #111827;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.1s ease,
+        box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .order-btn:hover {
+      background: #fbbf24;
+      border-color: #fbbf24;
+      transform: translateY(-1px);
+      box-shadow: 0 18px 45px rgba(250, 204, 21, 0.35);
+    }
+
+    .order-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .profile-empty {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding-top: 0.3rem;
+    }
+
+    @media (max-width: 720px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero {
+        padding: 2.2rem 1.5rem;
+      }
+
+      .profile-wrapper {
+        padding: 2rem 1.4rem 2.2rem;
+      }
+
+      .intro-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-placeholder {
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- Top Header -->
+    <header>
+      <div class="logo">Local Street Vendor</div>
+      <div class="badge">
+        <span class="badge-dot"></span> Near Campus
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-kicker">Digital Marketplace</div>
+        <h1 class="hero-title">Local Street Vendor Directory</h1>
+        <p class="hero-subtitle">
+          A simple, dark-mode directory for a few trusted food vendors near campus.
+          Browse their profiles, see their menus, and quickly reach their order forms —
+          all in a clean, focused layout.
+        </p>
+      </div>
+    </section>
+
+    <!-- Featured Vendors -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">Featured Vendors</h2>
+        <p class="section-caption">
+          Click on any card to load that vendor’s full profile below.
+        </p>
+      </div>
+
+      <div id="vendor-grid" class="vendor-grid">
+        <!-- Cards will be injected via JS -->
+      </div>
+    </section>
+
+    <!-- Vendor Profile (Dynamic) -->
+    <section id="vendor-profile" class="profile-wrapper">
+      <div class="profile-header">
+        <h2 class="profile-title" id="profile-name">Select a vendor</h2>
+        <p class="profile-tagline" id="profile-tagline">
+          Choose a vendor above to view their story, menu, and order link.
+        </p>
+      </div>
+
+      <div id="profile-empty" class="profile-empty">
+        No vendor selected yet. Click “View Profile” on any vendor card.
+      </div>
+
+      <div id="profile-content" style="display: none;">
+        <!-- 1. Introduction -->
+        <section class="profile-section">
+          <div class="section-label">Introduction</div>
+          <div class="intro-grid">
+            <div class="photo-placeholder" id="profile-photo">
+              <span>Vendor photo</span>
+            </div>
+            <div class="intro-text" id="profile-intro"></div>
+          </div>
+        </section>
+
+        <!-- 2. Menu -->
+        <section class="profile-section">
+          <div class="section-label">Menu</div>
+          <div id="profile-menu" class="menu-grid"></div>
+        </section>
+
+        <!-- 3. Gallery -->
+        <section class="profile-section">
+          <div class="section-label">Gallery</div>
+          <div id="profile-gallery" class="gallery-grid"></div>
+        </section>
+
+        <!-- 4. Order & Contact -->
+        <section class="profile-section">
+          <div class="section-label">Order & Contact</div>
+          <div class="order-card">
+            <div id="profile-order-text" class="order-text">
+              Use the button to place an order or contact the vendor. This links directly
+              to a simple Google Form for pre-orders or feedback.
+            </div>
+            <a href="#" target="_blank" id="profile-order-link" class="order-btn">
+              Order / Contact
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Main JS (module) -->
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
